@@ -1,0 +1,73 @@
+Starting Week 7 EF Core CRUD Demo...
+DbContext created successfully.
+Step 7: CREATE (INSERT) a new Ticket
+warn: 3/1/2026 16:26:21.058 CoreEventId.SensitiveDataLoggingEnabledWarning[10400] (Microsoft.EntityFrameworkCore.Infrastructure)
+      Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+dbug: 3/1/2026 16:26:21.221 CoreEventId.ContextInitialized[10403] (Microsoft.EntityFrameworkCore.Infrastructure)
+      Entity Framework Core 9.0.13 initialized 'ServiceTicketingContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer:9.0.13' with options: EngineType=SqlServer SensitiveDataLoggingEnabled
+dbug: 3/1/2026 16:26:21.279 CoreEventId.ValueGenerated[10808] (Microsoft.EntityFrameworkCore.ChangeTracking)
+      'ServiceTicketingContext' generated temporary value '-2147482647' for the property 'Ticket.TicketId'.
+dbug: 3/1/2026 16:26:21.354 CoreEventId.StartedTracking[10806] (Microsoft.EntityFrameworkCore.ChangeTracking)
+      Context 'ServiceTicketingContext' started tracking 'Ticket' entity with key '{TicketId: -2147482647}'.
+Ticket added to DbContext. Database has NOT changed yet.
+dbug: 3/1/2026 16:26:21.358 CoreEventId.SaveChangesStarting[10004] (Microsoft.EntityFrameworkCore.Update)
+      SaveChanges starting for 'ServiceTicketingContext'.
+dbug: 3/1/2026 16:26:21.360 CoreEventId.DetectChangesStarting[10800] (Microsoft.EntityFrameworkCore.ChangeTracking)
+      DetectChanges starting for 'ServiceTicketingContext'.
+dbug: 3/1/2026 16:26:21.375 CoreEventId.DetectChangesCompleted[10801] (Microsoft.EntityFrameworkCore.ChangeTracking)
+      DetectChanges completed for 'ServiceTicketingContext'.
+dbug: 3/1/2026 16:26:21.489 RelationalEventId.ConnectionCreating[20005] (Microsoft.EntityFrameworkCore.Database.Connection)
+      Creating DbConnection.
+dbug: 3/1/2026 16:26:21.543 RelationalEventId.ConnectionCreated[20006] (Microsoft.EntityFrameworkCore.Database.Connection)
+      Created DbConnection. (51ms).
+dbug: 3/1/2026 16:26:21.548 RelationalEventId.ConnectionOpening[20000] (Microsoft.EntityFrameworkCore.Database.Connection)
+      Opening connection to database 'IT410_ServiceTicketing_EfDemo' on server '(localDB)\MSSQLLocalDB'.
+dbug: 3/1/2026 16:26:21.812 RelationalEventId.ConnectionOpened[20001] (Microsoft.EntityFrameworkCore.Database.Connection)
+      Opened connection to database 'IT410_ServiceTicketing_EfDemo' on server '(localDB)\MSSQLLocalDB'.
+dbug: 3/1/2026 16:26:21.817 RelationalEventId.CommandCreating[20103] (Microsoft.EntityFrameworkCore.Database.Command)
+      Creating DbCommand for 'ExecuteReader'.
+dbug: 3/1/2026 16:26:21.821 RelationalEventId.CommandCreated[20104] (Microsoft.EntityFrameworkCore.Database.Command)
+      Created DbCommand for 'ExecuteReader' (2ms).
+dbug: 3/1/2026 16:26:21.828 RelationalEventId.CommandInitialized[20106] (Microsoft.EntityFrameworkCore.Database.Command)
+      Initialized DbCommand for 'ExecuteReader' (11ms).
+dbug: 3/1/2026 16:26:21.834 RelationalEventId.CommandExecuting[20100] (Microsoft.EntityFrameworkCore.Database.Command)
+      Executing DbCommand [Parameters=[@p0='2026-03-01T16:26:20.0659492-08:00', @p1='Paper jam occurs repeatedly after clearing; needs inspection.' (Nullable = false) (Size = 4000), @p2='Low' (Nullable = false) (Size = 30), @p3=NULL (Size = 4000), @p4='Open' (Nullable = false) (Size = 30), @p5='Printer jam on floor 2' (Nullable = false) (Size = 200)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [Tickets] ([CreatedOn], [Description], [Priority], [ResolutionSummary], [Status], [Title])
+      OUTPUT INSERTED.[TicketId]
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5);
+info: 3/1/2026 16:26:21.882 RelationalEventId.CommandExecuted[20101] (Microsoft.EntityFrameworkCore.Database.Command)
+      Executed DbCommand (42ms) [Parameters=[@p0='2026-03-01T16:26:20.0659492-08:00', @p1='Paper jam occurs repeatedly after clearing; needs inspection.' (Nullable = false) (Size = 4000), @p2='Low' (Nullable = false) (Size = 30), @p3=NULL (Size = 4000), @p4='Open' (Nullable = false) (Size = 30), @p5='Printer jam on floor 2' (Nullable = false) (Size = 200)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [Tickets] ([CreatedOn], [Description], [Priority], [ResolutionSummary], [Status], [Title])
+      OUTPUT INSERTED.[TicketId]
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5);
+dbug: 3/1/2026 16:26:21.895 CoreEventId.ForeignKeyChangeDetected[10803] (Microsoft.EntityFrameworkCore.ChangeTracking)
+      The foreign key property 'Ticket.TicketId' was detected as changed from '-2147482647' to '8' for entity with key '{TicketId: 8}'.
+dbug: 3/1/2026 16:26:21.900 RelationalEventId.DataReaderClosing[20301] (Microsoft.EntityFrameworkCore.Database.Command)
+      Closing data reader to 'IT410_ServiceTicketing_EfDemo' on server '(localDB)\MSSQLLocalDB'.
+dbug: 3/1/2026 16:26:21.906 RelationalEventId.DataReaderDisposing[20300] (Microsoft.EntityFrameworkCore.Database.Command)
+      A data reader for 'IT410_ServiceTicketing_EfDemo' on server '(localDB)\MSSQLLocalDB' is being disposed after spending 18ms reading results.
+dbug: 3/1/2026 16:26:21.910 RelationalEventId.ConnectionClosing[20002] (Microsoft.EntityFrameworkCore.Database.Connection)
+      Closing connection to database 'IT410_ServiceTicketing_EfDemo' on server '(localDB)\MSSQLLocalDB'.
+dbug: 3/1/2026 16:26:21.916 RelationalEventId.ConnectionClosed[20003] (Microsoft.EntityFrameworkCore.Database.Connection)
+      Closed connection to database 'IT410_ServiceTicketing_EfDemo' on server '(localDB)\MSSQLLocalDB' (7ms).
+dbug: 3/1/2026 16:26:21.924 CoreEventId.StateChanged[10807] (Microsoft.EntityFrameworkCore.ChangeTracking)
+      The 'Ticket' entity with key '{TicketId: 8}' tracked by 'ServiceTicketingContext' changed state from 'Added' to 'Unchanged'.
+dbug: 3/1/2026 16:26:21.925 CoreEventId.SaveChangesCompleted[10005] (Microsoft.EntityFrameworkCore.Update)
+      SaveChanges completed for 'ServiceTicketingContext' with 1 entities written to the database.
+SaveChanges executed. New TicketId assigned: 8
+Week 7 demo completed.
+Done.
+dbug: 3/1/2026 16:26:21.928 CoreEventId.ContextDisposed[10407] (Microsoft.EntityFrameworkCore.Infrastructure)
+      'ServiceTicketingContext' disposed.
+dbug: 3/1/2026 16:26:21.930 RelationalEventId.ConnectionDisposing[20007] (Microsoft.EntityFrameworkCore.Database.Connection)
+      Disposing connection to database 'IT410_ServiceTicketing_EfDemo' on server '(localDB)\MSSQLLocalDB'.
+dbug: 3/1/2026 16:26:21.931 RelationalEventId.ConnectionDisposed[20008] (Microsoft.EntityFrameworkCore.Database.Connection)
+      Disposed connection to database '' on server '' (1ms).
+
+C:\Users\gaski\source\repos\ServiceTicketing.EfDemo\ServiceTicketing.EfDemo\bin\Debug\net9.0\ServiceTicketing.EfDemo.exe (process 1208) exited with code 0 (0x0).
+To automatically close the console when debugging stops, enable Tools->Options->Debugging->Automatically close the console when debugging stops.
+Press any key to close this window . . .

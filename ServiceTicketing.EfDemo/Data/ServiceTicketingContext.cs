@@ -14,10 +14,12 @@ public class ServiceTicketingContext : DbContext
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         // NOTE: Replace the connection string to match your SQL Server environment.
-        // This is intentionally explicit for Week 6 so students see where the connection is set.
-        optionsBuilder.UseSqlServer(
-            "Server=(localDB)\\MSSQLLocalDB;Database=IT410_ServiceTicketing_EfDemo;Trusted_Connection=True;TrustServerCertificate=True"
-        );
+        optionsBuilder
+            .UseSqlServer(
+                "Server=(localDB)\\MSSQLLocalDB;Database=IT410_ServiceTicketing_EfDemo;Trusted_Connection=True;TrustServerCertificate=True"
+            )
+            .EnableSensitiveDataLogging()
+            .LogTo(Console.WriteLine);
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)

@@ -1,0 +1,200 @@
+Starting Week 7 EF Core CRUD Demo...
+DbContext created successfully.
+Step 10: DELETE - remove a ticket and SaveChanges
+warn: 3/1/2026 17:22:00.478 CoreEventId.SensitiveDataLoggingEnabledWarning[10400] (Microsoft.EntityFrameworkCore.Infrastructure)
+      Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+dbug: 3/1/2026 17:22:00.663 CoreEventId.ContextInitialized[10403] (Microsoft.EntityFrameworkCore.Infrastructure)
+      Entity Framework Core 9.0.13 initialized 'ServiceTicketingContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer:9.0.13' with options: EngineType=SqlServer SensitiveDataLoggingEnabled
+dbug: 3/1/2026 17:22:00.786 CoreEventId.QueryCompilationStarting[10111] (Microsoft.EntityFrameworkCore.Query)
+      Compiling query expression:
+      'DbSet<Ticket>()
+          .OrderByDescending(t => t.TicketId)
+          .FirstOrDefault()'
+dbug: 3/1/2026 17:22:01.188 CoreEventId.QueryExecutionPlanned[10107] (Microsoft.EntityFrameworkCore.Query)
+      Generated query execution expression:
+      'queryContext => SingleQueryingEnumerable.Create<Ticket>(
+          relationalQueryContext: (RelationalQueryContext)queryContext,
+          relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+              Projection Mapping:
+                  EmptyProjectionMember -> Dictionary<IProperty, int> { [Property: Ticket.TicketId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: Ticket.CreatedOn (DateTime) Required, 1], [Property: Ticket.Description (string) Required, 2], [Property: Ticket.Priority (string) Required MaxLength(30), 3], [Property: Ticket.ResolutionSummary (string), 4], [Property: Ticket.Status (string) Required MaxLength(30), 5], [Property: Ticket.Title (string) Required MaxLength(200), 6] }
+              SELECT TOP(1) t.TicketId, t.CreatedOn, t.Description, t.Priority, t.ResolutionSummary, t.Status, t.Title
+              FROM Tickets AS t
+              ORDER BY t.TicketId DESC) | Resolver: c => new RelationalCommandCache(
+              c.Dependencies.MemoryCache,
+              c.RelationalDependencies.QuerySqlGeneratorFactory,
+              c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory,
+              Projection Mapping:
+                  EmptyProjectionMember -> Dictionary<IProperty, int> { [Property: Ticket.TicketId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: Ticket.CreatedOn (DateTime) Required, 1], [Property: Ticket.Description (string) Required, 2], [Property: Ticket.Priority (string) Required MaxLength(30), 3], [Property: Ticket.ResolutionSummary (string), 4], [Property: Ticket.Status (string) Required MaxLength(30), 5], [Property: Ticket.Title (string) Required MaxLength(200), 6] }
+              SELECT TOP(1) t.TicketId, t.CreatedOn, t.Description, t.Priority, t.ResolutionSummary, t.Status, t.Title
+              FROM Tickets AS t
+              ORDER BY t.TicketId DESC,
+              False,
+              new HashSet<string>(
+                  new string[]{ },
+                  StringComparer.Ordinal
+              )
+          )].GetRelationalCommandTemplate(parameters),
+          readerColumns: null,
+          shaper: (queryContext, dataReader, resultContext, resultCoordinator) =>
+          {
+              Ticket entity;
+              entity =
+              {
+                  MaterializationContext materializationContext1;
+                  IEntityType entityType1;
+                  Ticket instance1;
+                  InternalEntityEntry entry1;
+                  bool hasNullKey1;
+                  materializationContext1 = new MaterializationContext(
+                      [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty],
+                      queryContext.Context
+                  );
+                  instance1 = default(Ticket);
+                  entry1 = queryContext.TryGetEntry(
+                      key: [LIFTABLE Constant: Key: Ticket.TicketId PK | Resolver: c => c.Dependencies.Model.FindEntityType("ServiceTicketing.EfDemo.Models.Ticket").FindPrimaryKey()],
+                      keyValues: new object[]{ (object)dataReader.GetInt32(0) },
+                      throwOnNullKey: True,
+                      hasNullKey: hasNullKey1);
+                  !(hasNullKey1) ? entry1 != default(InternalEntityEntry) ?
+                  {
+                      entityType1 = entry1.EntityType;
+                      return instance1 = (Ticket)entry1.Entity;
+                  } :
+                  {
+                      ISnapshot shadowSnapshot1;
+                      shadowSnapshot1 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                      entityType1 = [LIFTABLE Constant: EntityType: Ticket | Resolver: namelessParameter{0} => namelessParameter{0}.Dependencies.Model.FindEntityType("ServiceTicketing.EfDemo.Models.Ticket")];
+                      instance1 = switch (entityType1)
+                      {
+                          case [LIFTABLE Constant: EntityType: Ticket | Resolver: namelessParameter{1} => namelessParameter{1}.Dependencies.Model.FindEntityType("ServiceTicketing.EfDemo.Models.Ticket")]:
+                              {
+                                  return
+                                  {
+                                      Ticket instance;
+                                      instance = new Ticket();
+                                      instance.<TicketId>k__BackingField = dataReader.GetInt32(0);
+                                      instance.<CreatedOn>k__BackingField = dataReader.GetDateTime(1);
+                                      instance.<Description>k__BackingField = dataReader.GetString(2);
+                                      instance.<Priority>k__BackingField = dataReader.GetString(3);
+                                      instance.<ResolutionSummary>k__BackingField = dataReader.IsDBNull(4) ? default(string) : dataReader.GetString(4);
+                                      instance.<Status>k__BackingField = dataReader.GetString(5);
+                                      instance.<Title>k__BackingField = dataReader.GetString(6);
+                                      (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                          context: materializationContext1.Context,
+                                          entity: instance,
+                                          queryTrackingBehavior: TrackAll,
+                                          structuralType: [LIFTABLE Constant: EntityType: Ticket | Resolver: namelessParameter{2} => namelessParameter{2}.Dependencies.Model.FindEntityType("ServiceTicketing.EfDemo.Models.Ticket")]) : default(void);
+                                      return instance;
+                                  }}
+                          default:
+                              default(Ticket)
+                      }
+                      ;
+                      entry1 = entityType1 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                          entityType: entityType1,
+                          entity: instance1,
+                          snapshot: shadowSnapshot1);
+                      return instance1;
+                  } : default(void);
+                  return instance1;
+              };
+              return entity;
+          },
+          contextType: ServiceTicketing.EfDemo.Data.ServiceTicketingContext,
+          standAloneStateManager: False,
+          detailedErrorsEnabled: False,
+          threadSafetyChecksEnabled: True)
+          .SingleOrDefault()'
+dbug: 3/1/2026 17:22:01.245 RelationalEventId.ConnectionCreating[20005] (Microsoft.EntityFrameworkCore.Database.Connection)
+      Creating DbConnection.
+dbug: 3/1/2026 17:22:01.275 RelationalEventId.ConnectionCreated[20006] (Microsoft.EntityFrameworkCore.Database.Connection)
+      Created DbConnection. (27ms).
+dbug: 3/1/2026 17:22:01.278 RelationalEventId.ConnectionOpening[20000] (Microsoft.EntityFrameworkCore.Database.Connection)
+      Opening connection to database 'IT410_ServiceTicketing_EfDemo' on server '(localDB)\MSSQLLocalDB'.
+dbug: 3/1/2026 17:22:01.619 RelationalEventId.ConnectionOpened[20001] (Microsoft.EntityFrameworkCore.Database.Connection)
+      Opened connection to database 'IT410_ServiceTicketing_EfDemo' on server '(localDB)\MSSQLLocalDB'.
+dbug: 3/1/2026 17:22:01.623 RelationalEventId.CommandCreating[20103] (Microsoft.EntityFrameworkCore.Database.Command)
+      Creating DbCommand for 'ExecuteReader'.
+dbug: 3/1/2026 17:22:01.630 RelationalEventId.CommandCreated[20104] (Microsoft.EntityFrameworkCore.Database.Command)
+      Created DbCommand for 'ExecuteReader' (5ms).
+dbug: 3/1/2026 17:22:01.632 RelationalEventId.CommandInitialized[20106] (Microsoft.EntityFrameworkCore.Database.Command)
+      Initialized DbCommand for 'ExecuteReader' (10ms).
+dbug: 3/1/2026 17:22:01.637 RelationalEventId.CommandExecuting[20100] (Microsoft.EntityFrameworkCore.Database.Command)
+      Executing DbCommand [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [t].[TicketId], [t].[CreatedOn], [t].[Description], [t].[Priority], [t].[ResolutionSummary], [t].[Status], [t].[Title]
+      FROM [Tickets] AS [t]
+      ORDER BY [t].[TicketId] DESC
+info: 3/1/2026 17:22:01.669 RelationalEventId.CommandExecuted[20101] (Microsoft.EntityFrameworkCore.Database.Command)
+      Executed DbCommand (24ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [t].[TicketId], [t].[CreatedOn], [t].[Description], [t].[Priority], [t].[ResolutionSummary], [t].[Status], [t].[Title]
+      FROM [Tickets] AS [t]
+      ORDER BY [t].[TicketId] DESC
+dbug: 3/1/2026 17:22:01.710 CoreEventId.StartedTracking[10806] (Microsoft.EntityFrameworkCore.ChangeTracking)
+      Context 'ServiceTicketingContext' started tracking 'Ticket' entity with key '{TicketId: 11}'.
+dbug: 3/1/2026 17:22:01.737 RelationalEventId.DataReaderClosing[20301] (Microsoft.EntityFrameworkCore.Database.Command)
+      Closing data reader to 'IT410_ServiceTicketing_EfDemo' on server '(localDB)\MSSQLLocalDB'.
+dbug: 3/1/2026 17:22:01.742 RelationalEventId.DataReaderDisposing[20300] (Microsoft.EntityFrameworkCore.Database.Command)
+      A data reader for 'IT410_ServiceTicketing_EfDemo' on server '(localDB)\MSSQLLocalDB' is being disposed after spending 68ms reading results.
+dbug: 3/1/2026 17:22:01.745 RelationalEventId.ConnectionClosing[20002] (Microsoft.EntityFrameworkCore.Database.Connection)
+      Closing connection to database 'IT410_ServiceTicketing_EfDemo' on server '(localDB)\MSSQLLocalDB'.
+dbug: 3/1/2026 17:22:01.751 RelationalEventId.ConnectionClosed[20003] (Microsoft.EntityFrameworkCore.Database.Connection)
+      Closed connection to database 'IT410_ServiceTicketing_EfDemo' on server '(localDB)\MSSQLLocalDB' (5ms).
+Loaded TicketId=11 for deletion.
+dbug: 3/1/2026 17:22:01.760 CoreEventId.StateChanged[10807] (Microsoft.EntityFrameworkCore.ChangeTracking)
+      The 'Ticket' entity with key '{TicketId: 11}' tracked by 'ServiceTicketingContext' changed state from 'Unchanged' to 'Deleted'.
+Ticket marked for deletion. Database has NOT changed yet.
+dbug: 3/1/2026 17:22:01.763 CoreEventId.SaveChangesStarting[10004] (Microsoft.EntityFrameworkCore.Update)
+      SaveChanges starting for 'ServiceTicketingContext'.
+dbug: 3/1/2026 17:22:01.764 CoreEventId.DetectChangesStarting[10800] (Microsoft.EntityFrameworkCore.ChangeTracking)
+      DetectChanges starting for 'ServiceTicketingContext'.
+dbug: 3/1/2026 17:22:01.777 CoreEventId.DetectChangesCompleted[10801] (Microsoft.EntityFrameworkCore.ChangeTracking)
+      DetectChanges completed for 'ServiceTicketingContext'.
+dbug: 3/1/2026 17:22:01.827 RelationalEventId.ConnectionOpening[20000] (Microsoft.EntityFrameworkCore.Database.Connection)
+      Opening connection to database 'IT410_ServiceTicketing_EfDemo' on server '(localDB)\MSSQLLocalDB'.
+dbug: 3/1/2026 17:22:01.828 RelationalEventId.ConnectionOpened[20001] (Microsoft.EntityFrameworkCore.Database.Connection)
+      Opened connection to database 'IT410_ServiceTicketing_EfDemo' on server '(localDB)\MSSQLLocalDB'.
+dbug: 3/1/2026 17:22:01.831 RelationalEventId.CommandCreating[20103] (Microsoft.EntityFrameworkCore.Database.Command)
+      Creating DbCommand for 'ExecuteReader'.
+dbug: 3/1/2026 17:22:01.831 RelationalEventId.CommandCreated[20104] (Microsoft.EntityFrameworkCore.Database.Command)
+      Created DbCommand for 'ExecuteReader' (0ms).
+dbug: 3/1/2026 17:22:01.835 RelationalEventId.CommandInitialized[20106] (Microsoft.EntityFrameworkCore.Database.Command)
+      Initialized DbCommand for 'ExecuteReader' (4ms).
+dbug: 3/1/2026 17:22:01.841 RelationalEventId.CommandExecuting[20100] (Microsoft.EntityFrameworkCore.Database.Command)
+      Executing DbCommand [Parameters=[@p0='11'], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      DELETE FROM [Tickets]
+      OUTPUT 1
+      WHERE [TicketId] = @p0;
+info: 3/1/2026 17:22:01.869 RelationalEventId.CommandExecuted[20101] (Microsoft.EntityFrameworkCore.Database.Command)
+      Executed DbCommand (34ms) [Parameters=[@p0='11'], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      DELETE FROM [Tickets]
+      OUTPUT 1
+      WHERE [TicketId] = @p0;
+dbug: 3/1/2026 17:22:01.874 RelationalEventId.DataReaderClosing[20301] (Microsoft.EntityFrameworkCore.Database.Command)
+      Closing data reader to 'IT410_ServiceTicketing_EfDemo' on server '(localDB)\MSSQLLocalDB'.
+dbug: 3/1/2026 17:22:01.874 RelationalEventId.DataReaderDisposing[20300] (Microsoft.EntityFrameworkCore.Database.Command)
+      A data reader for 'IT410_ServiceTicketing_EfDemo' on server '(localDB)\MSSQLLocalDB' is being disposed after spending 3ms reading results.
+dbug: 3/1/2026 17:22:01.875 RelationalEventId.ConnectionClosing[20002] (Microsoft.EntityFrameworkCore.Database.Connection)
+      Closing connection to database 'IT410_ServiceTicketing_EfDemo' on server '(localDB)\MSSQLLocalDB'.
+dbug: 3/1/2026 17:22:01.875 RelationalEventId.ConnectionClosed[20003] (Microsoft.EntityFrameworkCore.Database.Connection)
+      Closed connection to database 'IT410_ServiceTicketing_EfDemo' on server '(localDB)\MSSQLLocalDB' (0ms).
+dbug: 3/1/2026 17:22:01.880 CoreEventId.StateChanged[10807] (Microsoft.EntityFrameworkCore.ChangeTracking)
+      The 'Ticket' entity with key '{TicketId: 11}' tracked by 'ServiceTicketingContext' changed state from 'Deleted' to 'Detached'.
+dbug: 3/1/2026 17:22:01.881 CoreEventId.SaveChangesCompleted[10005] (Microsoft.EntityFrameworkCore.Update)
+      SaveChanges completed for 'ServiceTicketingContext' with 1 entities written to the database.
+SaveChanges executed. Ticket should now be deleted from the database.
+Week 7 demo completed.
+Done.
+dbug: 3/1/2026 17:22:01.884 CoreEventId.ContextDisposed[10407] (Microsoft.EntityFrameworkCore.Infrastructure)
+      'ServiceTicketingContext' disposed.
+dbug: 3/1/2026 17:22:01.886 RelationalEventId.ConnectionDisposing[20007] (Microsoft.EntityFrameworkCore.Database.Connection)
+      Disposing connection to database 'IT410_ServiceTicketing_EfDemo' on server '(localDB)\MSSQLLocalDB'.
+dbug: 3/1/2026 17:22:01.887 RelationalEventId.ConnectionDisposed[20008] (Microsoft.EntityFrameworkCore.Database.Connection)
+      Disposed connection to database '' on server '' (1ms).
+
+C:\Users\gaski\source\repos\ServiceTicketing.EfDemo\ServiceTicketing.EfDemo\bin\Debug\net9.0\ServiceTicketing.EfDemo.exe (process 30108) exited with code 0 (0x0).
+To automatically close the console when debugging stops, enable Tools->Options->Debugging->Automatically close the console when debugging stops.
+Press any key to close this window . . .
