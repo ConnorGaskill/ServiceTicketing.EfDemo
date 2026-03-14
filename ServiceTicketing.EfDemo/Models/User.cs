@@ -11,4 +11,6 @@ public class User
     public DateTime CreatedOn { get; set; }
 
     public string? PhoneNumber { get; set; }
+
+    public ICollection<Ticket> Tickets { get; set; }
 }

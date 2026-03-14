@@ -17,4 +17,13 @@ public class Ticket
     public string? ResolutionSummary { get; set; }
 
     public DateTime CreatedOn { get; set; }
+
+    public int UserId { get; set; }
+    public User User { get; set; }
+
+    public int CategoryId { get; set; }
+    public Category Category { get; set; }
+
+    // Navigation: one Ticket can participate in many TicketTag join rows
+    public ICollection<TicketTag> TicketTags { get; set; }
 }

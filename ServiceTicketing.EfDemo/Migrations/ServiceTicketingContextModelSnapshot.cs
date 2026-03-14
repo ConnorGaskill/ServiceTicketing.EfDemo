@@ -43,6 +43,23 @@ namespace ServiceTicketing.EfDemo.Migrations
                     b.ToTable("Categories");
                 });
 
+            modelBuilder.Entity("ServiceTicketing.EfDemo.Models.Tag", b =>
+                {
+                    b.Property<int>("TagId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TagId"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("TagId");
+
+                    b.ToTable("Tags");
+                });
+
             modelBuilder.Entity("ServiceTicketing.EfDemo.Models.Ticket", b =>
                 {
                     b.Property<int>("TicketId")
@@ -50,6 +67,9 @@ namespace ServiceTicketing.EfDemo.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TicketId"));
+
+                    b.Property<int>("CategoryId")
+                        .HasColumnType("int");
 
                     b.Property<DateTime>("CreatedOn")
                         .HasColumnType("datetime2");
@@ -76,9 +96,31 @@ namespace ServiceTicketing.EfDemo.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
                     b.HasKey("TicketId");
 
+                    b.HasIndex("CategoryId");
+
+                    b.HasIndex("UserId");
+
                     b.ToTable("Tickets");
+                });
+
+            modelBuilder.Entity("ServiceTicketing.EfDemo.Models.TicketTag", b =>
+                {
+                    b.Property<int>("TicketId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TagId")
+                        .HasColumnType("int");
+
+                    b.HasKey("TicketId", "TagId");
+
+                    b.HasIndex("TagId");
+
+                    b.ToTable("TicketTags");
                 });
 
             modelBuilder.Entity("ServiceTicketing.EfDemo.Models.User", b =>
@@ -108,6 +150,64 @@ namespace ServiceTicketing.EfDemo.Migrations
                     b.HasKey("UserId");
 
                     b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("ServiceTicketing.EfDemo.Models.Ticket", b =>
+                {
+                    b.HasOne("ServiceTicketing.EfDemo.Models.Category", "Category")
+                        .WithMany("Tickets")
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ServiceTicketing.EfDemo.Models.User", "User")
+                        .WithMany("Tickets")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Category");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("ServiceTicketing.EfDemo.Models.TicketTag", b =>
+                {
+                    b.HasOne("ServiceTicketing.EfDemo.Models.Tag", "Tag")
+                        .WithMany("TicketTags")
+                        .HasForeignKey("TagId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ServiceTicketing.EfDemo.Models.Ticket", "Ticket")
+                        .WithMany("TicketTags")
+                        .HasForeignKey("TicketId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Tag");
+
+                    b.Navigation("Ticket");
+                });
+
+            modelBuilder.Entity("ServiceTicketing.EfDemo.Models.Category", b =>
+                {
+                    b.Navigation("Tickets");
+                });
+
+            modelBuilder.Entity("ServiceTicketing.EfDemo.Models.Tag", b =>
+                {
+                    b.Navigation("TicketTags");
+                });
+
+            modelBuilder.Entity("ServiceTicketing.EfDemo.Models.Ticket", b =>
+                {
+                    b.Navigation("TicketTags");
+                });
+
+            modelBuilder.Entity("ServiceTicketing.EfDemo.Models.User", b =>
+                {
+                    b.Navigation("Tickets");
                 });
 #pragma warning restore 612, 618
         }

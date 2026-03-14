@@ -10,6 +10,8 @@ public class ServiceTicketingContext : DbContext
     public DbSet<User> Users => Set<User>();
     public DbSet<Category> Categories => Set<Category>();
     public DbSet<Ticket> Tickets => Set<Ticket>();
+    public DbSet<Tag> Tags { get; set; }
+    public DbSet<TicketTag> TicketTags { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -25,6 +27,38 @@ public class ServiceTicketingContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         // Week 6: Minimal, intentional Fluent API configuration (no relationships yet).
+
+        // Ticket → User (many tickets belong to one user)
+        modelBuilder.Entity<Ticket>()
+            .HasOne(t => t.User)
+            .WithMany(u => u.Tickets)
+            .HasForeignKey(t => t.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        // Ticket → Category (many tickets belong to one category)
+        modelBuilder.Entity<Ticket>()
+            .HasOne(t => t.Category)
+            .WithMany(c => c.Tickets)
+            .HasForeignKey(t => t.CategoryId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        // NOTE: Many-to-many configuration will be added in Phase 2.
+
+        // TicketTag composite primary key (TicketId + TagId)
+        modelBuilder.Entity<TicketTag>()
+            .HasKey(tt => new { tt.TicketId, tt.TagId });
+
+        // TicketTag → Ticket (many join rows belong to one Ticket)
+        modelBuilder.Entity<TicketTag>()
+            .HasOne(tt => tt.Ticket)
+            .WithMany(t => t.TicketTags)
+            .HasForeignKey(tt => tt.TicketId);
+
+        // TicketTag → Tag (many join rows belong to one Tag)
+        modelBuilder.Entity<TicketTag>()
+            .HasOne(tt => tt.Tag)
+            .WithMany(t => t.TicketTags)
+            .HasForeignKey(tt => tt.TagId);
 
         modelBuilder.Entity<User>(entity =>
         {

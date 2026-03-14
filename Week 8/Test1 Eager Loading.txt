@@ -1,0 +1,287 @@
+Starting Week 8 EF Core Relationships & Loading Demo...
+------------------------------------------------------
+DbContext created successfully.
+
+Eager Loading Test
+warn: 3/10/2026 20:01:53.340 CoreEventId.SensitiveDataLoggingEnabledWarning[10400] (Microsoft.EntityFrameworkCore.Infrastructure)
+      Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+dbug: 3/10/2026 20:01:53.474 CoreEventId.ContextInitialized[10403] (Microsoft.EntityFrameworkCore.Infrastructure)
+      Entity Framework Core 9.0.13 initialized 'ServiceTicketingContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer:9.0.13' with options: EngineType=SqlServer SensitiveDataLoggingEnabled
+dbug: 3/10/2026 20:01:53.548 CoreEventId.QueryCompilationStarting[10111] (Microsoft.EntityFrameworkCore.Query)
+      Compiling query expression:
+      'DbSet<Ticket>()
+          .OrderByDescending(t => t.TicketId)
+          .Include(t => t.User)
+          .Take(__p_0)'
+dbug: 3/10/2026 20:01:53.639 CoreEventId.NavigationBaseIncluded[10112] (Microsoft.EntityFrameworkCore.Query)
+      Including navigation: 'Ticket.User'.
+dbug: 3/10/2026 20:01:53.912 CoreEventId.QueryExecutionPlanned[10107] (Microsoft.EntityFrameworkCore.Query)
+      Generated query execution expression:
+      'queryContext => SingleQueryingEnumerable.Create<Ticket>(
+          relationalQueryContext: (RelationalQueryContext)queryContext,
+          relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+              Client Projections:
+                  0 -> Dictionary<IProperty, int> { [Property: Ticket.TicketId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: Ticket.CategoryId (int) Required FK Index, 1], [Property: Ticket.CreatedOn (DateTime) Required, 2], [Property: Ticket.Description (string) Required, 3], [Property: Ticket.Priority (string) Required MaxLength(30), 4], [Property: Ticket.ResolutionSummary (string), 5], [Property: Ticket.Status (string) Required MaxLength(30), 6], [Property: Ticket.Title (string) Required MaxLength(200), 7], [Property: Ticket.UserId (int) Required FK Index, 8] }
+                  1 -> Dictionary<IProperty, int> { [Property: User.UserId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 9], [Property: User.CreatedOn (DateTime) Required, 10], [Property: User.Email (string) Required MaxLength(255), 11], [Property: User.FullName (string) Required, 12], [Property: User.PhoneNumber (string) MaxLength(20), 13] }
+              SELECT t0.TicketId, t0.CategoryId, t0.CreatedOn, t0.Description, t0.Priority, t0.ResolutionSummary, t0.Status, t0.Title, t0.UserId, u.UserId, u.CreatedOn, u.Email, u.FullName, u.PhoneNumber
+              FROM
+              (
+                  SELECT TOP(@__p_0) t.TicketId, t.CategoryId, t.CreatedOn, t.Description, t.Priority, t.ResolutionSummary, t.Status, t.Title, t.UserId
+                  FROM Tickets AS t
+                  ORDER BY t.TicketId DESC
+              ) AS t0
+              INNER JOIN Users AS u ON t0.UserId == u.UserId
+              ORDER BY t0.TicketId DESC) | Resolver: c => new RelationalCommandCache(
+              c.Dependencies.MemoryCache,
+              c.RelationalDependencies.QuerySqlGeneratorFactory,
+              c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory,
+              Client Projections:
+                  0 -> Dictionary<IProperty, int> { [Property: Ticket.TicketId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: Ticket.CategoryId (int) Required FK Index, 1], [Property: Ticket.CreatedOn (DateTime) Required, 2], [Property: Ticket.Description (string) Required, 3], [Property: Ticket.Priority (string) Required MaxLength(30), 4], [Property: Ticket.ResolutionSummary (string), 5], [Property: Ticket.Status (string) Required MaxLength(30), 6], [Property: Ticket.Title (string) Required MaxLength(200), 7], [Property: Ticket.UserId (int) Required FK Index, 8] }
+                  1 -> Dictionary<IProperty, int> { [Property: User.UserId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 9], [Property: User.CreatedOn (DateTime) Required, 10], [Property: User.Email (string) Required MaxLength(255), 11], [Property: User.FullName (string) Required, 12], [Property: User.PhoneNumber (string) MaxLength(20), 13] }
+              SELECT t0.TicketId, t0.CategoryId, t0.CreatedOn, t0.Description, t0.Priority, t0.ResolutionSummary, t0.Status, t0.Title, t0.UserId, u.UserId, u.CreatedOn, u.Email, u.FullName, u.PhoneNumber
+              FROM
+              (
+                  SELECT TOP(@__p_0) t.TicketId, t.CategoryId, t.CreatedOn, t.Description, t.Priority, t.ResolutionSummary, t.Status, t.Title, t.UserId
+                  FROM Tickets AS t
+                  ORDER BY t.TicketId DESC
+              ) AS t0
+              INNER JOIN Users AS u ON t0.UserId == u.UserId
+              ORDER BY t0.TicketId DESC,
+              False,
+              new HashSet<string>(
+                  new string[]{ },
+                  StringComparer.Ordinal
+              )
+          )].GetRelationalCommandTemplate(parameters),
+          readerColumns: null,
+          shaper: (queryContext, dataReader, resultContext, resultCoordinator) =>
+          {
+              Ticket entity;
+              User entity;
+              entity =
+              {
+                  MaterializationContext materializationContext1;
+                  IEntityType entityType1;
+                  Ticket instance1;
+                  InternalEntityEntry entry1;
+                  bool hasNullKey1;
+                  materializationContext1 = new MaterializationContext(
+                      [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty],
+                      queryContext.Context
+                  );
+                  instance1 = default(Ticket);
+                  entry1 = queryContext.TryGetEntry(
+                      key: [LIFTABLE Constant: Key: Ticket.TicketId PK | Resolver: c => c.Dependencies.Model.FindEntityType("ServiceTicketing.EfDemo.Models.Ticket").FindPrimaryKey()],
+                      keyValues: new object[]{ (object)dataReader.GetInt32(0) },
+                      throwOnNullKey: True,
+                      hasNullKey: hasNullKey1);
+                  !(hasNullKey1) ? entry1 != default(InternalEntityEntry) ?
+                  {
+                      entityType1 = entry1.EntityType;
+                      return instance1 = (Ticket)entry1.Entity;
+                  } :
+                  {
+                      ISnapshot shadowSnapshot1;
+                      shadowSnapshot1 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                      entityType1 = [LIFTABLE Constant: EntityType: Ticket | Resolver: namelessParameter{0} => namelessParameter{0}.Dependencies.Model.FindEntityType("ServiceTicketing.EfDemo.Models.Ticket")];
+                      instance1 = switch (entityType1)
+                      {
+                          case [LIFTABLE Constant: EntityType: Ticket | Resolver: namelessParameter{1} => namelessParameter{1}.Dependencies.Model.FindEntityType("ServiceTicketing.EfDemo.Models.Ticket")]:
+                              {
+                                  return
+                                  {
+                                      Ticket instance;
+                                      instance = new Ticket();
+                                      instance.<TicketId>k__BackingField = dataReader.GetInt32(0);
+                                      instance.<CategoryId>k__BackingField = dataReader.GetInt32(1);
+                                      instance.<CreatedOn>k__BackingField = dataReader.GetDateTime(2);
+                                      instance.<Description>k__BackingField = dataReader.GetString(3);
+                                      instance.<Priority>k__BackingField = dataReader.GetString(4);
+                                      instance.<ResolutionSummary>k__BackingField = dataReader.IsDBNull(5) ? default(string) : dataReader.GetString(5);
+                                      instance.<Status>k__BackingField = dataReader.GetString(6);
+                                      instance.<Title>k__BackingField = dataReader.GetString(7);
+                                      instance.<UserId>k__BackingField = dataReader.GetInt32(8);
+                                      (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                          context: materializationContext1.Context,
+                                          entity: instance,
+                                          queryTrackingBehavior: TrackAll,
+                                          structuralType: [LIFTABLE Constant: EntityType: Ticket | Resolver: namelessParameter{2} => namelessParameter{2}.Dependencies.Model.FindEntityType("ServiceTicketing.EfDemo.Models.Ticket")]) : default(void);
+                                      return instance;
+                                  }}
+                          default:
+                              default(Ticket)
+                      }
+                      ;
+                      entry1 = entityType1 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                          entityType: entityType1,
+                          entity: instance1,
+                          snapshot: shadowSnapshot1);
+                      return instance1;
+                  } : default(void);
+                  return instance1;
+              };
+              entity =
+              {
+                  MaterializationContext materializationContext2;
+                  IEntityType entityType2;
+                  User instance2;
+                  InternalEntityEntry entry2;
+                  bool hasNullKey2;
+                  materializationContext2 = new MaterializationContext(
+                      [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty],
+                      queryContext.Context
+                  );
+                  instance2 = default(User);
+                  entry2 = queryContext.TryGetEntry(
+                      key: [LIFTABLE Constant: Key: User.UserId PK | Resolver: c => c.Dependencies.Model.FindEntityType("ServiceTicketing.EfDemo.Models.User").FindPrimaryKey()],
+                      keyValues: new object[]{ (object)dataReader.GetInt32(9) },
+                      throwOnNullKey: True,
+                      hasNullKey: hasNullKey2);
+                  !(hasNullKey2) ? entry2 != default(InternalEntityEntry) ?
+                  {
+                      entityType2 = entry2.EntityType;
+                      return instance2 = (User)entry2.Entity;
+                  } :
+                  {
+                      ISnapshot shadowSnapshot2;
+                      shadowSnapshot2 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                      entityType2 = [LIFTABLE Constant: EntityType: User | Resolver: namelessParameter{3} => namelessParameter{3}.Dependencies.Model.FindEntityType("ServiceTicketing.EfDemo.Models.User")];
+                      instance2 = switch (entityType2)
+                      {
+                          case [LIFTABLE Constant: EntityType: User | Resolver: namelessParameter{4} => namelessParameter{4}.Dependencies.Model.FindEntityType("ServiceTicketing.EfDemo.Models.User")]:
+                              {
+                                  return
+                                  {
+                                      User instance;
+                                      instance = new User();
+                                      instance.<UserId>k__BackingField = dataReader.GetInt32(9);
+                                      instance.<CreatedOn>k__BackingField = dataReader.GetDateTime(10);
+                                      instance.<Email>k__BackingField = dataReader.GetString(11);
+                                      instance.<FullName>k__BackingField = dataReader.GetString(12);
+                                      instance.<PhoneNumber>k__BackingField = dataReader.IsDBNull(13) ? default(string) : dataReader.GetString(13);
+                                      (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                          context: materializationContext2.Context,
+                                          entity: instance,
+                                          queryTrackingBehavior: TrackAll,
+                                          structuralType: [LIFTABLE Constant: EntityType: User | Resolver: namelessParameter{5} => namelessParameter{5}.Dependencies.Model.FindEntityType("ServiceTicketing.EfDemo.Models.User")]) : default(void);
+                                      return instance;
+                                  }}
+                          default:
+                              default(User)
+                      }
+                      ;
+                      entry2 = entityType2 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                          entityType: entityType2,
+                          entity: instance2,
+                          snapshot: shadowSnapshot2);
+                      return instance2;
+                  } : default(void);
+                  return instance2;
+              };
+              ShaperProcessingExpressionVisitor.IncludeReference<Ticket, Ticket, User>(
+                  queryContext: queryContext,
+                  entity: entity,
+                  relatedEntity: entity,
+                  navigation: [LIFTABLE Constant: Navigation: Ticket.User (User) ToPrincipal User Inverse: Tickets | Resolver: namelessParameter{6} => namelessParameter{6}.Dependencies.Model.FindEntityType("ServiceTicketing.EfDemo.Models.Ticket").FindNavigation("User")],
+                  inverseNavigation: [LIFTABLE Constant: Navigation: User.Tickets (ICollection<Ticket>) Collection ToDependent Ticket Inverse: User | Resolver: namelessParameter{7} => namelessParameter{7}.Dependencies.Model.FindEntityType("ServiceTicketing.EfDemo.Models.User").FindNavigation("Tickets")],
+                  fixup: (namelessParameter{8}, namelessParameter{9}) =>
+                  {
+                      namelessParameter{8}.<User>k__BackingField = namelessParameter{9};
+                      return [LIFTABLE Constant: ClrICollectionAccessor<User, ICollection<Ticket>, Ticket> | Resolver: namelessParameter{10} => namelessParameter{10}.Dependencies.Model.FindEntityType("ServiceTicketing.EfDemo.Models.User").FindNavigation("Tickets").GetCollectionAccessor()].Add(
+                          entity: namelessParameter{9},
+                          value: namelessParameter{8},
+                          forMaterialization: True);
+                  },
+                  trackingQuery: True);
+              return entity;
+          },
+          contextType: ServiceTicketing.EfDemo.Data.ServiceTicketingContext,
+          standAloneStateManager: False,
+          detailedErrorsEnabled: False,
+          threadSafetyChecksEnabled: True)'
+dbug: 3/10/2026 20:01:53.988 RelationalEventId.ConnectionCreating[20005] (Microsoft.EntityFrameworkCore.Database.Connection)
+      Creating DbConnection.
+dbug: 3/10/2026 20:01:54.011 RelationalEventId.ConnectionCreated[20006] (Microsoft.EntityFrameworkCore.Database.Connection)
+      Created DbConnection. (22ms).
+dbug: 3/10/2026 20:01:54.014 RelationalEventId.ConnectionOpening[20000] (Microsoft.EntityFrameworkCore.Database.Connection)
+      Opening connection to database 'IT410_ServiceTicketing_EfDemo' on server '(localDB)\MSSQLLocalDB'.
+dbug: 3/10/2026 20:01:54.282 RelationalEventId.ConnectionOpened[20001] (Microsoft.EntityFrameworkCore.Database.Connection)
+      Opened connection to database 'IT410_ServiceTicketing_EfDemo' on server '(localDB)\MSSQLLocalDB'.
+dbug: 3/10/2026 20:01:54.285 RelationalEventId.CommandCreating[20103] (Microsoft.EntityFrameworkCore.Database.Command)
+      Creating DbCommand for 'ExecuteReader'.
+dbug: 3/10/2026 20:01:54.290 RelationalEventId.CommandCreated[20104] (Microsoft.EntityFrameworkCore.Database.Command)
+      Created DbCommand for 'ExecuteReader' (3ms).
+dbug: 3/10/2026 20:01:54.298 RelationalEventId.CommandInitialized[20106] (Microsoft.EntityFrameworkCore.Database.Command)
+      Initialized DbCommand for 'ExecuteReader' (14ms).
+dbug: 3/10/2026 20:01:54.304 RelationalEventId.CommandExecuting[20100] (Microsoft.EntityFrameworkCore.Database.Command)
+      Executing DbCommand [Parameters=[@__p_0='5'], CommandType='Text', CommandTimeout='30']
+      SELECT [t0].[TicketId], [t0].[CategoryId], [t0].[CreatedOn], [t0].[Description], [t0].[Priority], [t0].[ResolutionSummary], [t0].[Status], [t0].[Title], [t0].[UserId], [u].[UserId], [u].[CreatedOn], [u].[Email], [u].[FullName], [u].[PhoneNumber]
+      FROM (
+          SELECT TOP(@__p_0) [t].[TicketId], [t].[CategoryId], [t].[CreatedOn], [t].[Description], [t].[Priority], [t].[ResolutionSummary], [t].[Status], [t].[Title], [t].[UserId]
+          FROM [Tickets] AS [t]
+          ORDER BY [t].[TicketId] DESC
+      ) AS [t0]
+      INNER JOIN [Users] AS [u] ON [t0].[UserId] = [u].[UserId]
+      ORDER BY [t0].[TicketId] DESC
+info: 3/10/2026 20:01:54.354 RelationalEventId.CommandExecuted[20101] (Microsoft.EntityFrameworkCore.Database.Command)
+      Executed DbCommand (43ms) [Parameters=[@__p_0='5'], CommandType='Text', CommandTimeout='30']
+      SELECT [t0].[TicketId], [t0].[CategoryId], [t0].[CreatedOn], [t0].[Description], [t0].[Priority], [t0].[ResolutionSummary], [t0].[Status], [t0].[Title], [t0].[UserId], [u].[UserId], [u].[CreatedOn], [u].[Email], [u].[FullName], [u].[PhoneNumber]
+      FROM (
+          SELECT TOP(@__p_0) [t].[TicketId], [t].[CategoryId], [t].[CreatedOn], [t].[Description], [t].[Priority], [t].[ResolutionSummary], [t].[Status], [t].[Title], [t].[UserId]
+          FROM [Tickets] AS [t]
+          ORDER BY [t].[TicketId] DESC
+      ) AS [t0]
+      INNER JOIN [Users] AS [u] ON [t0].[UserId] = [u].[UserId]
+      ORDER BY [t0].[TicketId] DESC
+dbug: 3/10/2026 20:01:54.397 CoreEventId.StartedTracking[10806] (Microsoft.EntityFrameworkCore.ChangeTracking)
+      Context 'ServiceTicketingContext' started tracking 'Ticket' entity with key '{TicketId: 5}'.
+dbug: 3/10/2026 20:01:54.428 CoreEventId.ReferenceChangeDetected[10805] (Microsoft.EntityFrameworkCore.ChangeTracking)
+      The navigation 'Ticket.User' for entity with key '{TicketId: 5}' was detected as changed.
+dbug: 3/10/2026 20:01:54.433 CoreEventId.StartedTracking[10806] (Microsoft.EntityFrameworkCore.ChangeTracking)
+      Context 'ServiceTicketingContext' started tracking 'User' entity with key '{UserId: 1}'.
+dbug: 3/10/2026 20:01:54.452 CoreEventId.StartedTracking[10806] (Microsoft.EntityFrameworkCore.ChangeTracking)
+      Context 'ServiceTicketingContext' started tracking 'Ticket' entity with key '{TicketId: 4}'.
+dbug: 3/10/2026 20:01:54.452 CoreEventId.ReferenceChangeDetected[10805] (Microsoft.EntityFrameworkCore.ChangeTracking)
+      The navigation 'Ticket.User' for entity with key '{TicketId: 4}' was detected as changed.
+dbug: 3/10/2026 20:01:54.453 CoreEventId.StartedTracking[10806] (Microsoft.EntityFrameworkCore.ChangeTracking)
+      Context 'ServiceTicketingContext' started tracking 'User' entity with key '{UserId: 4}'.
+dbug: 3/10/2026 20:01:54.454 CoreEventId.StartedTracking[10806] (Microsoft.EntityFrameworkCore.ChangeTracking)
+      Context 'ServiceTicketingContext' started tracking 'Ticket' entity with key '{TicketId: 3}'.
+dbug: 3/10/2026 20:01:54.454 CoreEventId.ReferenceChangeDetected[10805] (Microsoft.EntityFrameworkCore.ChangeTracking)
+      The navigation 'Ticket.User' for entity with key '{TicketId: 3}' was detected as changed.
+dbug: 3/10/2026 20:01:54.455 CoreEventId.StartedTracking[10806] (Microsoft.EntityFrameworkCore.ChangeTracking)
+      Context 'ServiceTicketingContext' started tracking 'User' entity with key '{UserId: 3}'.
+dbug: 3/10/2026 20:01:54.455 CoreEventId.StartedTracking[10806] (Microsoft.EntityFrameworkCore.ChangeTracking)
+      Context 'ServiceTicketingContext' started tracking 'Ticket' entity with key '{TicketId: 2}'.
+dbug: 3/10/2026 20:01:54.456 CoreEventId.ReferenceChangeDetected[10805] (Microsoft.EntityFrameworkCore.ChangeTracking)
+      The navigation 'Ticket.User' for entity with key '{TicketId: 2}' was detected as changed.
+dbug: 3/10/2026 20:01:54.456 CoreEventId.StartedTracking[10806] (Microsoft.EntityFrameworkCore.ChangeTracking)
+      Context 'ServiceTicketingContext' started tracking 'User' entity with key '{UserId: 2}'.
+dbug: 3/10/2026 20:01:54.457 CoreEventId.StartedTracking[10806] (Microsoft.EntityFrameworkCore.ChangeTracking)
+      Context 'ServiceTicketingContext' started tracking 'Ticket' entity with key '{TicketId: 1}'.
+dbug: 3/10/2026 20:01:54.460 RelationalEventId.DataReaderClosing[20301] (Microsoft.EntityFrameworkCore.Database.Command)
+      Closing data reader to 'IT410_ServiceTicketing_EfDemo' on server '(localDB)\MSSQLLocalDB'.
+dbug: 3/10/2026 20:01:54.467 RelationalEventId.DataReaderDisposing[20300] (Microsoft.EntityFrameworkCore.Database.Command)
+      A data reader for 'IT410_ServiceTicketing_EfDemo' on server '(localDB)\MSSQLLocalDB' is being disposed after spending 105ms reading results.
+dbug: 3/10/2026 20:01:54.470 RelationalEventId.ConnectionClosing[20002] (Microsoft.EntityFrameworkCore.Database.Connection)
+      Closing connection to database 'IT410_ServiceTicketing_EfDemo' on server '(localDB)\MSSQLLocalDB'.
+dbug: 3/10/2026 20:01:54.478 RelationalEventId.ConnectionClosed[20003] (Microsoft.EntityFrameworkCore.Database.Connection)
+      Closed connection to database 'IT410_ServiceTicketing_EfDemo' on server '(localDB)\MSSQLLocalDB' (7ms).
+Tickets loaded: 5
+TicketId=5
+User loaded? Yes
+------------------------------------------------------
+
+
+Week 8 demo completed.
+Done.
+dbug: 3/10/2026 20:01:54.485 CoreEventId.ContextDisposed[10407] (Microsoft.EntityFrameworkCore.Infrastructure)
+      'ServiceTicketingContext' disposed.
+dbug: 3/10/2026 20:01:54.487 RelationalEventId.ConnectionDisposing[20007] (Microsoft.EntityFrameworkCore.Database.Connection)
+      Disposing connection to database 'IT410_ServiceTicketing_EfDemo' on server '(localDB)\MSSQLLocalDB'.
+dbug: 3/10/2026 20:01:54.488 RelationalEventId.ConnectionDisposed[20008] (Microsoft.EntityFrameworkCore.Database.Connection)
+      Disposed connection to database '' on server '' (1ms).
+
+C:\Users\gaski\source\repos\ServiceTicketing.EfDemo\ServiceTicketing.EfDemo\bin\Debug\net9.0\ServiceTicketing.EfDemo.exe (process 46272) exited with code 0 (0x0).
+To automatically close the console when debugging stops, enable Tools->Options->Debugging->Automatically close the console when debugging stops.
+Press any key to close this window . . .
