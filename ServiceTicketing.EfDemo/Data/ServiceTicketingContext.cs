@@ -19,9 +19,9 @@ public class ServiceTicketingContext : DbContext
         optionsBuilder
             .UseSqlServer(
                 "Server=(localDB)\\MSSQLLocalDB;Database=IT410_ServiceTicketing_EfDemo;Trusted_Connection=True;TrustServerCertificate=True"
-            )
-            .EnableSensitiveDataLogging()
-            .LogTo(Console.WriteLine);
+            );
+            //.EnableSensitiveDataLogging()
+            //.LogTo(Console.WriteLine);
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)

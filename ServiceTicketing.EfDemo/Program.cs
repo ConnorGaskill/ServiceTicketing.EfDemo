@@ -1,30 +1,77 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using ServiceTicketing.EfDemo.Data;
 using ServiceTicketing.EfDemo.Models;
+using ServiceTicketing.EfDemo.Repositories;
 
-Console.WriteLine("Starting Week 8 EF Core Relationships & Loading Demo...");
+Console.WriteLine("Starting Week 9 EF Core...");
 Console.WriteLine("------------------------------------------------------");
 
 using var db = new ServiceTicketingContext();
 
-Console.WriteLine("DbContext created successfully.");
-Console.WriteLine();
+//The AI hallucinated the existence of the repository layer and it needed to be built from scratch.
+//This means that extra effort was put into this assignment than otherwise necessary.
 
-// Step 14–18: Loading strategy demonstrations
-//Step14_Baseline_NoInclude(db);
-//Step15_EagerLoading_UserAndCategory(db);
-//Step16_ExplicitLoading_UserAndCategory(db);
-//Step17_EagerLoading_Tags_JoinEntity(db);
-//Step18_ExplicitLoading_Tags_JoinEntity(db);
+var repo = new TicketRepository(db);
 
-//EagerLoadingTest(db);
-ExplicitLoadingTest(db);
+Week9Part3(repo);
 
+static void Week9Part1(TicketRepository repo)
+{
+    List<Ticket> tickets = repo.GetTicketsByStatus("Open");
 
-Console.WriteLine();
-Console.WriteLine("Week 8 demo completed.");
-Console.WriteLine("Done.");
+    var testTicket = tickets.FirstOrDefault();
 
+    Console.WriteLine("Accessing open tickets");
+
+    foreach (Ticket t in tickets)
+    {
+        Console.WriteLine($"ID: {t.TicketId}, Status {t.Status}");
+    }
+
+    Console.WriteLine($"Changing ticket with ID: {testTicket.TicketId} to \"Closed\"");
+    testTicket.Status = "Closed";
+
+    repo.UpdateTicket(testTicket);
+
+    testTicket = repo.GetTicketById(testTicket.TicketId);
+    Console.WriteLine($"Ticket {testTicket.TicketId} changed to {testTicket.Status}");
+
+}
+
+static void Week9Part3(TicketRepository repo)
+{
+    List<Ticket> tickets = repo.GetTicketsByStatus("Open");
+
+    var testTicket = tickets.FirstOrDefault();
+
+    Console.WriteLine($"Updating ticket status with ID {testTicket.TicketId} to \"Closed\"");
+
+    Console.WriteLine($"\nBefore operation: ID = {testTicket.TicketId}, Status = \"{testTicket.Status}\"");
+
+    repo.CloseTicket(testTicket);
+
+    repo.GetTicketById(testTicket.TicketId);
+
+    Console.WriteLine($"\nAfter operation: ID = {testTicket.TicketId}, Status = \"{testTicket.Status}\"");
+
+}
+static void Week9Part2(ServiceTicketingContext context)
+
+{
+    Console.WriteLine("NO TRACKING QUERY\n");
+
+    var ticket = context.Tickets
+        .AsNoTracking()
+        .First();
+
+    Console.WriteLine($"Original status: {ticket.Status}");
+
+    ticket.Status = "NoTrackingChange";
+
+    context.SaveChanges();
+
+    Console.WriteLine("SaveChanges called, but nothing updated.\n");
+}
 static void EagerLoadingTest(ServiceTicketingContext db)
 {
     Console.WriteLine("Eager Loading Test");
